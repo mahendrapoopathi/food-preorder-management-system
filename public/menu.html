@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>        
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food</title>
+    <link rel="stylesheet" href="ritcanteen.css" />
+    <script src="ritcanteen.js" defer></script>
+</head>
+<body>
+    
+
+    <div class="main">
+        <div class="main-navbar">
+            <ion-icon class="menu-toggle" name="menu-outline"></ion-icon>
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Search items...">
+                <button class="search-btn">Search</button>
+
+            
+            </div>
+        </div>
+    
+      
+
+        <div class="content-wrapper">
+            <div class="main-menus">
+                <!-- Filter Section -->
+                <div class="main-filter">
+                    <div>
+                        <h2 class="main-title">Menu <br>Category</h2>
+                        
+                    </div>
+                    <div class="filter-wrapper">
+                        <!-- Filter Cards -->
+                        
+                        <div class="filter-card">
+                            <div class="filter-icon">
+                                <ion-icon class="icon" name="fast-food-outline"></ion-icon>
+                            </div>
+                            <p CLASS="icon-font">PASTERIES</p>
+                        </div>
+                        <!-- More Filter Cards Here -->
+                        <div class="filter-card">
+                            <div class="filter-icon">
+                                <ion-icon CLASS="icon" name="pizza-outline"></ion-icon>
+                            </div>
+                            <p class="icon-font">  RICE <BR>VARITIES   </p>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-icon">
+                                <ion-icon class="icon" name="pizza-outline"></ion-icon>
+                            </div>
+                            <p class="icon-font">PIZZAS & <BR>SANDWICH</p>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-icon">
+                                <ion-icon class="icon"name="ice-cream-outline"></ion-icon>
+                            </div>
+                            <p class="icon-font">TIFFIN</p>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-icon">
+                                <ion-icon class="icon"name="cafe-outline"></ion-icon>
+                            </div>
+                            <p class="icon-font">BEVERGES</p>
+                        </div>
+                        <div class="filter-card">
+                            <div class="filter-icon">
+                                <ion-icon class="icon" name="nutrition-outline"></ion-icon>
+                            </div>
+                            <p class="icon-font">HOT BEVERGES</p>                
+                        </div>
+                
+                    </div>
+                </div>
+    
+                
+    
+                <hr class="divider">
+    
+                <!-- Main Lists of Food -->
+                <div class="main-detail">
+                    <h2 class="main-title">Choose Order</h2>
+                    <h3 class="head-font">PASTERIES</h3>
+                    <div class="detail-wrapper">
+                        <!-- Food Items -->
+                        <div class="detail-card" data-item-name="Egg puffs"data-quantity="20">
+                            <img class="detail-img" src="eggpuffs.jpg" alt="EGG PUFFS">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Egg puffs</h4>
+                                    <p class="price">₹20</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Egg puffs', 20)">Add to cart</button>
+                                    <p class="quantity-available">Available: 10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card" data-item-name="Puffs" data-quantity="10">
+                            <img class="detail-img" src="puffs.jpg" alt="PUFFS">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Puffs</h4>
+                                    <p class="price">₹10</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Puffs', 10)">Add to cart</button>
+                                    <p class="quantity-available">Available: 10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card"data-item-name="Samosa"data-quantity="0">
+                            <img class="detail-img" src="samosa.jpg" alt="SAMOSA">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Samosa</h4>
+                                   
+                                    <p class="price">₹40</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Samosa',10)">Add to cart</button>
+                                    <p class="quantity-available">Available: 0</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>        
+                <div class="main-detail">
+                    <br>
+                           
+                        <h3 class="head-font">RICE VARITIES</h3>
+                    <div class="detail-wrapper">
+                        
+                        <div class="detail-card"data-item-name="veg fried rice"data-quantity="10">
+                            <img class="detail-img" src="vegriceimage.jpg" alt="VEG FRIEDRICE">
+                           <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Veg friedrice</h4>
+                                   
+                                    <p class="price">₹50</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('veg friedrice',60)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Egg fried rice"data-quantity="10">
+                            <img class="detail-img" src="gopi friedrice.jpg" alt="EGG FRIEDRICE">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Egg friedrice</h4>
+                                    
+                                    <p class="price">₹60</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Egg friedrice',60)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                               
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Gopi fried rice"data-quantity="10">
+                            <img class="detail-img" src="gopifriedrice.jpg" alt="GOPI FRIEDRICE">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Gobi friedrice</h4>
+                                    
+                                    <p class="price">₹40</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Gopifriedrice',60)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Gopiegg fried rice"data-quantity="10">
+                            <img class="detail-img" src="gopieggfriedrice.jpg" alt="GOPIEGG FRIEDRICE">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Gobiegg friedrice</h4>
+                                    
+                                    <p class="price">₹60</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Gopieggfriedrice',60)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-detail">
+                   
+                    <h3 class="head-font">PIZZAS & SANDWICH</h3>
+                    <div class="detail-wrapper">
+                        
+                        <div class="detail-card" data-item-name="Bread omelette" data-quantity="10">
+                            <img class="detail-img" src="sandwich.jpg" alt="Bread omelette">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Bread omelette</h4>
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Bread omelette', 30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                               
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card"data-item-name="Pasta"data-quantity="10">
+                            <img class="detail-img" src="pasta.jpg" alt="PASTA">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Pasta</h4>
+                                   
+                                    <p class="price">₹50</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('PASTA',60)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Noodles"data-quantity="10">
+                            <img class="detail-img" src="noodles2.jpg" alt="NOODLES">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Noodles</h4>
+                                   
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Noodles',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                  
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Pizza"data-quantity="10">
+                            <img class="detail-img" src="pizza.jpg" alt="PIZZA">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Pizza</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Pizza',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                
+                <div class="main-detail">
+                    <br>
+                   
+                         <h3 class="head-font">TIFFIN</h3>
+                    <div class="detail-wrapper">        
+                        <div class="detail-card"data-item-name="Ghee roast"data-quantity="10">
+                            <img class="detail-img" src="specialdosa.jpg" alt="GHEE ROAST">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Ghee roast</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Ghee roast',10)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                               
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Masala dosa"data-quantity="10">
+                            <img class="detail-img" src="masaladosa.jpg" alt="MASALA DOSA">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Masala dosa</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Masala dosa',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                               
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Paper roast"data-quantity="10">
+                            <img class="detail-img" src="paperdosa.jpg" alt="PAPER ROAST">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Paper roast</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Ghee roast',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Dosa"data-quantity="10">
+                            <img class="detail-img" src="dosa.jpg" alt="DOSA">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Dosa</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Idli',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Idli"data-quantity="10">
+                            <img class="detail-img" src="idli.jpg" alt="IDLI">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Idli</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Idli',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Ven pongal"data-quantity="10">
+                            <img class="detail-img" src="venpongal.jpg" alt="VEN PONGAL">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Ven pongal</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Ven pongal',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Poori"data-quantity="10">
+                            <img class="detail-img" src="poori.jpg" alt="POORI">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Poori</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Poori',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>        
+                <div class="main-detail">
+                   <br>
+                       <h3 class="head-font">BEVERGES</h3>
+                    <div class="detail-wrapper">        
+                        <div class="detail-card"data-item-name="Orangejuice "data-quantity="10">
+                            <img class="detail-img" src="orangejuice.jpg" alt="Orangejuice">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Orangejuice</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Orangejuice',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="watermelon juice"data-quantity="10">
+                            <img class="detail-img" src="watermelon juice.jpg" alt="Watermelon juice">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Watermelon juice</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Watermelon juice',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Pineapple juice"data-quantity="10">
+                            <img class="detail-img" src="pineapplejuice.jpg" alt="PINEAPPLE JUICE">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Pineapple juice</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Pineapple juice',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Pomegranate juice"data-quantity="10">
+                            <img class="detail-img" src="pomegranatejuice.jpg" alt="POMEGRANATE JUICE">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>pomegranate juice</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('pomegranate juice',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                               
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="Apple juice"data-quantity="10">
+                            <img class="detail-img" src="applejuice.jpg" alt="APPLE JUICE">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Apple juice</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('Apple juice',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="detail-card"data-item-name="mangojuice"data-quantity="10">
+                            <img class="detail-img" src="mangojuice.jpg" alt="POMEGRANATE JUICE">
+                            <div class="detail-desc">
+                                <div class="detail-name">
+                                    <h4>Mango juice</h4>
+                                    
+                                    <p class="price">₹30</p>
+                                    <button class="add-to-cart-btn" onclick="addTocart('pomegranatejuice',30)">Add to cart</button>
+                                    <p class="quantity-available">Available:10</p>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <div class="main-detail">
+                 <br>
+                    <h3 class="head-font">HOT BEVERGES</h3>
+                <div class="detail-wrapper">
+                    <div class="detail-card"data-item-name="Tea"data-quantity="10">
+                        <img class="detail-img" src="tea.jpg" alt="POORI">
+                        <div class="detail-desc">
+                            <div class="detail-name">
+                                <h4>Tea</h4>
+                                
+                                <p class="price">₹30</p>
+                                <button class="add-to-cart-btn" onclick="addTocart('Tea',10)">Add to cart</button>
+                                <p class="quantity-available">Available:10</p>
+                            </div>
+                           
+                        </div>
+                    </div>
+                    <div class="detail-card"data-item-name="Coffee"data-quantity="10">
+                        <img class="detail-img" src="coffee.jpg" alt="COFFEE">
+                        <div class="detail-desc">
+                            <div class="detail-name">
+                                <h4>Coffee</h4>
+                                
+                                <p class="price">₹30</p>
+                                <button class="add-to-cart-btn" onclick="addTocart('Tea',10)">Add to cart</button>
+                                <p class="quantity-available">Available:10</p>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>         
+           </div>
+         </div>
+    </div>
+ </div>
+</div>
+
+
+    <!-- Your other content goes here -->
+
+    <!-- Cart Button Fixed at the Bottom -->
+    <div class="fixed-cart">
+        <button id="cart-btn" class="proceed-btn">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+
+   <!-- Your existing menu content: food cards, categories, etc. -->
+
+<!-- ✅ Place this right before </body> -->
+<!-- Cart Table Pop-up -->
+<div id="cart-popup" class="cart-table-container">
+    <div class="cart-table-header">
+        <h2>Your Cart</h2>
+        <p>Select Takeaway Time</p>
+        <input type="time" id="takeaway-time" placeholder="00:00">
+        <button id="proceed-to-pay-btn" class="proceed-to-pay-btn">Proceed to Pay</button>
+        <button id="close-cart-btn" class="close-btn">Close</button>
+    </div>
+    <table id="cart-table" class="cart-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+    </table>
+    <div class="cart-total-section">
+        <span>Total: INR <span id="cart-total">0</span></span>
+    </div>
+</div>
+
+<!-- Optional: Icon Library -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<!-- ✅ Your cart/menu logic JS file (important!) -->
+<script src="menu.js"></script>
+
+</body>
+</html>

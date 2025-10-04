@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: bg-fade 6s ease-in-out infinite alternate;
+}
+
+@keyframes bg-fade {
+  0% {
+    background-position: left;
+  }
+  100% {
+    background-position: right;
+  }
+}
+
+.container {
+  background: #fff;
+  width: 400px;
+  padding: 2rem 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+.container1 {
+  background: #fff;
+  width: 400px;
+  padding: 2rem 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+  margin-top: 20px;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.logo {
+ 
+  margin-left: 33%;
+  margin-bottom: 0.3rem;
+  width: 90x;
+  height: 90px;
+  object-fit: cover;
+  border-radius:98%;
+  border: 4px solid #fefcfc;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.bhojana-font {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff6f61;
+  margin-bottom: 0.3rem;
+}
+
+.form-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #222;
+}
+
+form {
+  text-align: left;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #ff6f61;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  font-size: 1rem;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  background: transparent;
+  transition: border 0.3s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-bottom: 2px solid #ff6f61;
+  background-color: #fffaf7;
+}
+
+.input-group input::placeholder {
+  color: #aaa;
+}
+
+.btn {
+  font-size: 1.1rem;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  width: 100%;
+  background: #ff6f61;
+  color: white;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #e8453c;
+}
+
+.or {
+  text-align: center;
+  margin: 1rem 0;
+  color: #444;
+  font-weight: bold;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.links button {
+  background: none;
+  border: none;
+  color: #ff6f61;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.links button:hover {
+  color: #e8453c;
+  text-decoration: underline;
+}
+
+/* Responsive design */
+@media screen and (max-width: 640px) {
+  .container {
+    width: 90%;
+    padding: 1.5rem;
+  }
+
+  .logo img {
+    width: 75px;
+    height: 75px;
+  }
+}

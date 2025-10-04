@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - RitCanteen</title>
+    <script src="https://pay.google.com/gp/p/js/pay.js" async></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script> <!-- QR Code Library -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        .payment-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .payment-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .payment-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            color: #fff;
+            background-color: #4CAF50;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .payment-button:hover {
+            background-color: #45a049;
+        }
+        .gpay-btn {
+            background-color: #4285f4;
+        }
+        .phonepe-btn {
+            background-color: #673ab7;
+        }
+        #qrCodeContainer {
+            display: none; /* Initially hide the QR code */
+            text-align: center;
+            margin: 20px 0;
+        }
+        .order-confirmation {
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        @media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .payment-container {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .payment-header h2 {
+        font-size: 20px;
+    }
+
+    .payment-header p {
+        font-size: 16px;
+    }
+
+    .payment-button {
+        font-size: 15px;
+        padding: 12px;
+        margin: 8px 0;
+    }
+
+    .gpay-btn,
+    .phonepe-btn {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    #qrCodeContainer h4 {
+        font-size: 18px;
+    }
+
+    #qrcode {
+        width: 200px !important;
+        height: 200px !important;
+        margin: 0 auto;
+    }
+
+    .order-confirmation h4 {
+        font-size: 18px;
+    }
+
+    .order-confirmation p {
+        font-size: 15px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="payment-container">
+    <div class="payment-header">
+        <h2>Complete Your Payment</h2>
+        <p>Total: ₹ <span id="totalAmount"></span></p> <!-- Display dynamic amount here -->
+    </div>
+
+    <!-- Google Pay Button -->
+    <div id="gpayButton"></div>
+
+    <!-- PhonePe Button -->
+    <button class="payment-button phonepe-btn" onclick="payWithPhonePe()">Pay with PhonePe</button>
+
+    <!-- Generate QR Code Button -->
+    <button class="payment-button" onclick="generateQRCode()">Generate QR Code</button>
+
+    <!-- QR Code Container -->
+    <div id="qrCodeContainer">
+        <h4>Scan the QR Code to Pay:</h4>
+        <div id="qrcode"></div> <!-- QR code will be generated here -->
+    </div>
+
+    <!-- Order Confirmation -->
+    <div class="order-confirmation" id="orderConfirmation">
+        <h4>Order Confirmed!</h4>
+        <p>Your order has been placed successfully.</p>
+        <p>Order Token: <span id="orderToken"></span></p>
+    </div>
+</div>
+
+<script>
+   
+    // Function to get query parameters
+    function getQueryParams() {
+        const params = {};
+        const queryString = window.location.search.substring(1);
+        const regex = /([^&=]+)=([^&]*)/g;
+        let m;
+        while (m = regex.exec(queryString)) {
+            params[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
+        }
+        return params;
+    }
+
+    // Get total amount from URL
+    const queryParams = getQueryParams();
+    const totalAmount = queryParams.total || '0.00';
+    const takeawayTime = localStorage.getItem('takeawayTime') || '--:--';
+
+    document.getElementById('totalAmount').textContent = totalAmount;
+
+    const upiID = 'yourmerchant@upi'; // Replace with your real UPI ID
+    let paymentCompleted = false;
+
+    // Google Pay API Payment Request
+    const paymentDataRequest = {
+        apiVersion: 2,
+        apiVersionMinor: 0,
+        allowedPaymentMethods: [{
+            type: 'CARD',
+            parameters: {
+                allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+                allowedCardNetworks: ['MASTERCARD', 'VISA']
+            },
+            tokenizationSpecification: {
+                type: 'PAYMENT_GATEWAY',
+                parameters: {
+                    gateway: 'example',
+                    gatewayMerchantId: 'exampleMerchantId'
+                }
+            }
+        }],
+        merchantInfo: {
+            merchantId: '01234567890123456789',
+            merchantName: 'RitCanteen'
+        },
+        transactionInfo: {
+            totalPriceStatus: 'FINAL',
+            totalPrice: totalAmount.toString(),
+            currencyCode: 'INR',
+            countryCode: 'IN'
+        }
+    };
+
+    function onGooglePayLoaded() {
+        const paymentsClient = new google.payments.api.PaymentsClient({ environment: 'TEST' });
+        paymentsClient.isReadyToPay(paymentDataRequest)
+            .then(function (response) {
+                if (response.result) {
+                    const button = paymentsClient.createButton({
+                        onClick: onGooglePayButtonClicked
+                    });
+                    document.getElementById('gpayButton').appendChild(button);
+                }
+            })
+            .catch(console.error);
+    }
+
+    function onGooglePayButtonClicked() {
+        const paymentsClient = new google.payments.api.PaymentsClient({ environment: 'TEST' });
+        paymentsClient.loadPaymentData(paymentDataRequest)
+            .then(function (paymentData) {
+                paymentCompleted = true;
+                completeOrder('Google Pay');
+                console.log('Payment Successful:', paymentData);
+            })
+            .catch(err => {
+                console.error('Payment failed:', err);
+            });
+    }
+
+    function payWithPhonePe() {
+        const upiURL = `upi://pay?pa=${upiID}&pn=RitCanteen&am=${totalAmount}&cu=INR`;
+        window.location.href = upiURL;
+    }
+
+    function generateQRCode() {
+        const qrCodeURL = `upi://pay?pa=${upiID}&pn=RitCanteen&am=${totalAmount}&cu=INR`;
+
+        // Clear existing QR (if any)
+        document.getElementById("qrcode").innerHTML = "";
+
+        // Generate new QR code
+        new QRCode(document.getElementById("qrcode"), {
+            text: qrCodeURL,
+            width: 250,
+            height: 250
+        });
+
+        document.getElementById('qrCodeContainer').style.display = 'block';
+    }
+
+    function completeOrder(method) {
+        const orderToken = 'RT' + Math.floor(Math.random() * 10000);
+        document.getElementById('orderToken').innerText = orderToken;
+        document.getElementById('orderConfirmation').style.display = 'block';
+        console.log(`Order confirmed via ${method}, Token: ${orderToken}`);
+    }
+
+    // Load Google Pay when window is ready
+    window.onload = onGooglePayLoaded;
+</script>
+
+
+
+</body>
+</html>

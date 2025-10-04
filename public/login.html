@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RIT Bhojana - Login & Register</title>
+  <link rel="stylesheet" href="login.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+ 
+
+  <!-- Register Form -->
+  <div class="container1" id="signup" style="display: none;">
+    <div>
+    <img class="logo" src="RITLOGO.jpg" alt="RIT Logo">
+  </div>
+    <div><i class="bhojana-font">RIT BHOJANA</i></div>
+    <h1 class="form-title">Register</h1>
+    <form method="POST" action="/register">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" name="fName" id="fName" placeholder="First Name" required>
+        <label for="fName"></label>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" name="lName" id="lName" placeholder="Last Name" required>
+        <label for="lName"></label>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" name="email" id="reg-email" placeholder="Email" required>
+        <label for="reg-email"></label>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" name="password" id="reg-password" placeholder="Password" required>
+        <label for="reg-password"></label>
+      </div>
+      <input type="submit" class="btn" value="Sign Up" name="signUp">
+    </form>
+    <p class="or">----------or----------</p>
+    <div class="links">
+      <p>Already have an account?</p>
+      <button id="signInButton">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Login Form -->
+  <div class="container" id="signIn">
+    <div>
+    <img class="logo" src="RITLOGO.jpg" alt="RIT Logo">
+  </div>
+    <div><i class="bhojana-font">RIT BHOJANA</i></div>
+    <h1 class="form-title">Sign In</h1>
+    <form method="POST" action="/login">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" name="email" id="login-email" placeholder="Email" required>
+        <label for="login-email"></label>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" name="password" id="login-password" placeholder="Password" required>
+        <label for="login-password"></label>
+      </div>
+      <input type="submit" class="btn" value="Sign In" name="signIn">
+    </form>
+    <p class="or">--------or--------</p>
+    <div class="links">
+      <p>Don't have an account yet?</p>
+      <button id="signUpButton">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- Form Toggle Script -->
+  <script>
+    const signUpButton = document.getElementById("signUpButton");
+    const signInButton = document.getElementById("signInButton");
+    const signUpForm = document.getElementById("signup");
+    const signInForm = document.getElementById("signIn");
+
+    signUpButton.onclick = () => {
+      signInForm.style.display = "none";
+      signUpForm.style.display = "block";
+    };
+
+    signInButton.onclick = () => {
+      signUpForm.style.display = "none";
+      signInForm.style.display = "block";
+    };
+
+    window.onload = () => {
+      signInForm.style.display = "block";
+      signUpForm.style.display = "none";
+    };
+  </script>
+</body>
+</html>
